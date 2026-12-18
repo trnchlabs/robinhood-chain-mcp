@@ -1,6 +1,6 @@
 {
   "name": "robinhood-chain-mcp",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Robinhood Chain MCP server for AI agents: trade new Robinhood Chain tokens with rug and honeypot checks and the best DEX route. Powered by TRNCH. Non-custodial.",
   "type": "module",
   "bin": {

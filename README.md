@@ -4,9 +4,10 @@
 
 - **Rug checker, no key**: `trnch_check` returns whether any Robinhood Chain token is kept out by Trnch and its public risk category. Every decision is public at <https://trnch.fun/tia>.
 - **Wallet scan, no key**: `trnch_scan_wallet` checks everything a wallet holds.
+- **Top volume, no key**: `trnch_top_volume` lists the tokens with the most 24-hour volume, the same list as the Top volume tab of Trade. A volume ranking, not a recommendation.
 - **New launches, live**: the Heat lists new Robinhood Chain tokens a few seconds after their pool is created, screened by Trnch.
 - **Alerts and Earn**: a webhook when a held token is flagged, and USDG lending on Morpho markets (variable rates, liquidation applies).
-- **Best route**: each swap is quoted across eight routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern).
+- **Best route**: each swap is quoted across nine routers (KyberSwap, LI.FI, Uniswap, 0x, SushiSwap, 1inch, Velora, Nordstern, FlowRouter).
 - **Non-custodial**: the server returns a transaction, your agent's own wallet signs it. No funds or keys are ever held.
 
 ## Connect
@@ -53,8 +54,9 @@ The free tools and the two `trnch_register` tools work without a key.
 | `trnch_check` | no | Rug and honeypot check of any Robinhood Chain token: status, public risk category, copycat link |
 | `trnch_scan_wallet` | no | Checks every ERC-20 a wallet holds in one call, flagged tokens first, with `canSell` and a sell hint |
 | `trnch_top_24h` | no | Best tokens that entered the Heat in the last 24 hours |
+| `trnch_top_volume` | no | The Robinhood Chain tokens with the most volume over the last 24 hours: address, symbol, `volume24hUsd`, `liquidityUsd`; a buy link only for tokens that pass the Trnch exclusion check. A volume ranking, not a recommendation. Optional `limit` (1 to 20) |
 | `trnch_stats` | no | Live public numbers for the last 24 hours |
-| `trnch_quote` | no | Quote a pair across eight routers, net of the Trnch fee |
+| `trnch_quote` | no | Quote a pair across nine routers, net of the Trnch fee |
 | `earn_markets` | no | Morpho markets lending USDG on Robinhood Chain, and the USDG vaults when open |
 | `earn_position` | no | Earn positions of a wallet, read on chain |
 | `earn_quote` | no | Summary of a borrow, a deposit or a Multiply before building it |
